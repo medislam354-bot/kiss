@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💖 for chrozty · teddy bear love</title>
+    <!-- warm, friendly fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(155deg, #fdd2e5 0%, #fec8da 50%, #ffe2f0 100%);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        /* floating hearts and kisses */
+        .floating-love {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.5;
+            animation: floatAround 15s infinite linear;
+            filter: drop-shadow(0 8px 6px #ffb1c4);
+            bottom: -20vh;
+        }
+
+        .float1 { left: 5%; animation-duration: 18s; animation-delay: 0s; content: "🧸"; }
+        .float2 { left: 20%; animation-duration: 22s; animation-delay: 3s; font-size: 3rem; opacity: 0.4; }
+        .float3 { left: 40%; animation-duration: 16s; animation-delay: 1s; }
+        .float4 { left: 60%; animation-duration: 24s; animation-delay: 5s; font-size: 3rem; opacity: 0.3; }
+        .float5 { left: 80%; animation-duration: 19s; animation-delay: 2s; }
+        .float6 { left: 92%; animation-duration: 14s; animation-delay: 4s; }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg); bottom: -15vh; opacity: 0.3; }
+            50% { transform: translateY(-45vh) rotate(15deg); opacity: 0.8; }
+            100% { transform: translateY(-105vh) rotate(30deg); opacity: 0; bottom: 110vh; }
+        }
+
+        /* main card */
+        .valentine-card {
+            background: rgba(255, 250, 250, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 80px 80px 60px 60px;
+            box-shadow: 0 30px 40px rgba(230, 100, 140, 0.3), 0 0 0 8px #ffffffcc, 0 0 0 12px #ffb7c999;
+            max-width: 500px;
+            width: 100%;
+            padding: 2.2rem 1.5rem 2.8rem 1.5rem;
+            text-align: center;
+            border: 3px solid white;
+            position: relative;
+            z-index: 20;
+            margin: 0.5rem auto;
+        }
+
+        h1 {
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            font-size: clamp(2.6rem, 13vw, 4.2rem);
+            font-weight: 600;
+            color: #b33f67;
+            text-shadow: 4px 4px 0 #ffd9e8, 5px 5px 0 #ff9ebd;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .chrozty-badge {
+            background: #fff0f7dd;
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            border-radius: 100px;
+            border: 3px solid white;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            color: #b33f6b;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 6px 0 #ffa5c0;
+        }
+
+        /* TEDDY BEAR CONTAINER */
+        .teddy-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0 1.2rem 0;
+            cursor: pointer;
+            -webkit-tap-highlight-color: rgba(255, 105, 180, 0.3);
+        }
+
+        /* cute teddy bear */
+        .teddy-bear {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: #b56f4b;  /* bear brown base */
+            background: radial-gradient(circle at 30% 35%, #c98a64, #9f5e3c);
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 0 20px 20px rgba(120, 60, 30, 0.3), 0 0 0 6px #f7d5b5 inset;
+            transition: transform 0.2s ease;
+            margin-bottom: 0.8rem;
+        }
+
+        .teddy-bear:active {
+            transform: scale(0.97);
+        }
+
+        /* ears */
+        .ear {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #8b5e3c;
+            background: radial-gradient(circle at 30% 35%, #b07852, #75482a);
+            border-radius: 50% 50% 40% 40%;
+            top: -20px;
+            box-shadow: 0 8px 0 #5d3e25;
+        }
+
+        .ear-left {
+            left: 10px;
+            transform: rotate(-15deg);
+        }
+
+        .ear-right {
+            right: 10px;
+            transform: rotate(15deg);
+        }
+
+        /* inner ear */
+        .ear-inner {
+            width: 30px;
+            height: 30px;
+            background: #f0b38b;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            box-shadow: inset -2px -2px 5px #b16d47;
+        }
+
+        .ear-right .ear-inner {
+            left: 15px;
+        }
+
+        /* face */
+        .eyes {
+            display: flex;
+            justify-content: space-around;
+            width: 100px;
+            position: absolute;
+            top: 60px;
+            left: 50px;
+        }
+
+        .eye {
+            width: 22px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 5px 0 #3f281a;
+        }
+
+        .eye-left {
+            margin-right: 15px;
+        }
+
+        .pupil {
+            width: 12px;
+            height: 16px;
+            background: #2d1f12;
+            border-radius: 50%;
+            position: relative;
+            top: 6px;
+            left: 5px;
+            box-shadow: 0 0 0 2px #845d40;
+        }
+
+        /* nose area */
+        .nose {
+            width: 35px;
+            height: 25px;
+            background: #4d2f1c;
+            border-radius: 40% 40% 50% 50%;
+            position: absolute;
+            top: 100px;
+            left: 82px;
+            box-shadow: 0 5px 0 #2f1d10;
+            z-index: 5;
+        }
+
+        .nose-shine {
+            width: 8px;
+            height: 8px;
+            background: #fff9f0;
+            border-radius: 50%;
+            position: relative;
+            top: 5px;
+            left: 18px;
+            opacity: 0.7;
+        }
+
+        /* mouth */
+        .mouth {
+            width: 40px;
+            height: 20px;
+            border-bottom: 4px solid #5d3f2a;
+            border-radius: 0 0 30px 30px;
+            position: absolute;
+            top: 125px;
+            left: 80px;
+        }
+
+        /* blush */
+        .blush {
+            width: 20px;
+            height: 12px;
+            background: #f9a7b0;
+            border-radius: 50%;
+            position: absolute;
+            top: 105px;
+            opacity: 0.5;
+            filter: blur(3px);
+        }
+
+        .blush-left {
+            left: 40px;
+        }
+
+        .blush-right {
+            right: 40px;
+        }
+
+        /* bear paws / arms */
+        .paw {
+            width: 45px;
+            height: 45px;
+            background: #9f6a48;
+            border-radius: 50% 50% 40% 40%;
+            position: absolute;
+            bottom: -15px;
+            box-shadow: 0 8px 0 #7a5339;
+        }
+
+        .paw-left {
+            left: -15px;
+            transform: rotate(20deg);
+        }
+
+        .paw-right {
+            right: -15px;
+            transform: rotate(-20deg);
+        }
+
+        /* heart in paw */
+        .paw-heart {
+            font-size: 1.8rem;
+            position: relative;
+            top: 5px;
+            left: 12px;
+            filter: drop-shadow(0 3px 2px #ff90b0);
+        }
+
+        /* speech bubble */
+        .bubble {
+            background: white;
+            padding: 1.2rem 2rem;
+            border-radius: 60px 60px 60px 20px;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #b33f67;
+            display: inline-block;
+            margin: 1.5rem 0 1rem 0;
+            box-shadow: 0 15px 0 #ffb0c3, 0 10px 25px #ffa5b9;
+            border: 4px solid white;
+            position: relative;
+            max-width: 85%;
+            word-break: break-word;
+        }
+
+        .bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 40px;
+            border-width: 20px 20px 0 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            filter: drop-shadow(5px 5px 0 #ffb0c3);
+        }
+
+        /* kissing question mark */
+        .kiss-question {
+            font-size: 2.5rem;
+            margin-top: 0.5rem;
+            color: #cf5080;
+        }
+
+        /* yes/no buttons */
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .btn {
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            font-size: 2.2rem;
+            font-weight: 600;
+            padding: 1rem 2.2rem;
+            border: none;
+            border-radius: 60px;
+            background: white;
+            color: #b33f6b;
+            border: 4px solid #ffb0c3;
+            box-shadow: 0 10px 0 #b3406c, 0 8px 20px #f598b2;
+            min-width: 140px;
+            cursor: pointer;
+            transition: 0.1s ease;
+            -webkit-tap-highlight-color: rgba(255, 105, 180, 0.3);
+        }
+
+        .btn-yes {
+            background: #ffe2ed;
+            color: #aa2e5e;
+        }
+
+        .btn-yes:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #9e3361, 0 8px 18px #ff87af;
+        }
+
+        .btn-no {
+            background: #fce4ec;
+            color: #a13e5e;
+            box-shadow: 0 10px 0 #803d58, 0 8px 18px #d989aa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-no:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #803d58, 0 8px 18px #d989aa;
+        }
+
+        /* response area */
+        .reply-area {
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            font-size: 2.2rem;
+            color: #bf3e6b;
+            min-height: 5rem;
+            margin: 1rem 0;
+            background: #fff0f7dd;
+            border-radius: 60px;
+            padding: 1rem;
+            border: 3px solid white;
+        }
+
+        .footer {
+            margin-top: 1.8rem;
+            font-size: 1.8rem;
+            color: #bf4770;
+            background: #ffffffdd;
+            border-radius: 50px;
+            padding: 0.6rem 1.8rem;
+            border: 3px solid white;
+            font-weight: 600;
+        }
+
+        /* responsive */
+        @media (max-width: 450px) {
+            .teddy-bear {
+                width: 170px;
+                height: 170px;
+            }
+            .ear {
+                width: 50px;
+                height: 50px;
+            }
+            .btn {
+                font-size: 1.9rem;
+                padding: 0.8rem 1.5rem;
+                min-width: 120px;
+            }
+            .bubble {
+                font-size: 1.9rem;
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- floating kisses and hearts -->
+    <div class="floating-love">
+        <div class="float-item float1">🧸</div>
+        <div class="float-item float2">💋</div>
+        <div class="float-item float3">❤️</div>
+        <div class="float-item float4">🧸</div>
+        <div class="float-item float5">💋</div>
+        <div class="float-item float6">💖</div>
+    </div>
+
+    <!-- main card -->
+    <div class="valentine-card">
+        <h1>💕 Valentine 💕</h1>
+        <div class="chrozty-badge">✨ chrozty ✨</div>
+
+        <!-- TEDDY BEAR SPEAKING -->
+        <div class="teddy-container" id="teddyTouch">
+            <div class="teddy-bear" id="teddy">
+                <!-- ears -->
+                <div class="ear ear-left">
+                    <div class="ear-inner"></div>
+                </div>
+                <div class="ear ear-right">
+                    <div class="ear-inner"></div>
+                </div>
+                <!-- eyes -->
+                <div class="eyes">
+                    <div class="eye eye-left"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                </div>
+                <!-- nose -->
+                <div class="nose">
+                    <div class="nose-shine"></div>
+                </div>
+                <!-- mouth -->
+                <div class="mouth"></div>
+                <!-- blush -->
+                <div class="blush blush-left"></div>
+                <div class="blush blush-right"></div>
+                <!-- paws -->
+                <div class="paw paw-left">
+                    <span class="paw-heart">❤️</span>
+                </div>
+                <div class="paw paw-right">
+                    <span class="paw-heart">❤️</span>
+                </div>
+            </div>
+
+            <!-- speech bubble with question -->
+            <div class="bubble" id="speechBubble">
+                🧸 Can I kiss you?
+            </div>
+            <div class="kiss-question" id="kissEmoji">💋💋💋</div>
+        </div>
+
+        <!-- YES / NO buttons (both clickable) -->
+        <div class="button-panel">
+            <button class="btn btn-yes" id="yesBtn">YES 💖</button>
+            <button class="btn btn-no" id="noBtn">NO 💔</button>
+        </div>
+
+        <!-- reply message (changes based on answer) -->
+        <div class="reply-area" id="replyMessage"></div>
+
+        <div class="footer">
+            with teddy bear kisses 🧸
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // dedicated to chrozty with teddy love
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const replyDiv = document.getElementById('replyMessage');
+            const teddy = document.getElementById('teddy');
+            const speechBubble = document.getElementById('speechBubble');
+            const kissEmoji = document.getElementById('kissEmoji');
+
+            // function for YES
+            function answerYes() {
+                replyDiv.innerHTML = '💋💋💋 YAY! Teddy gives you a thousand kisses, chrozty! 💋💋💋';
+                speechBubble.innerHTML = '🧸 Mwah! 💖';
+                kissEmoji.innerHTML = '💖 💖 💖';
+                // make teddy happy bounce
+                teddy.style.transform = 'scale(1.05)';
+                setTimeout(() => teddy.style.transform = 'scale(1)', 200);
+            }
+
+            // function for NO (with cute sad teddy)
+            function answerNo() {
+                replyDiv.innerHTML = '🧸 oh... teddy waits patiently... maybe later? 💔';
+                speechBubble.innerHTML = '🧸 😔 maybe yes?';
+                kissEmoji.innerHTML = '🧸 💔';
+                // sad droop
+                teddy.style.transform = 'rotate(2deg) scale(0.98)';
+                setTimeout(() => teddy.style.transform = 'rotate(0deg) scale(1)', 300);
+            }
+
+            // add event listeners
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                answerYes();
+            });
+
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                answerYes();
+            }, { passive: false });
+
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                answerNo();
+            });
+
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                answerNo();
+            }, { passive: false });
+
+            // also make teddy react to tapping (hug)
+            const teddyContainer = document.getElementById('teddyTouch');
+            teddyContainer.addEventListener('click', function(e) {
+                e.preventDefault();
+                // gentle bounce
+                teddy.style.transform = 'scale(0.95)';
+                setTimeout(() => teddy.style.transform = 'scale(1)', 150);
+                // maybe wiggle speech bubble
+                speechBubble.innerHTML = '🧸 hug? 💕';
+                setTimeout(() => speechBubble.innerHTML = '🧸 Can I kiss you?', 800);
+            });
+
+            teddyContainer.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                teddy.style.transform = 'scale(0.95)';
+                setTimeout(() => teddy.style.transform = 'scale(1)', 150);
+                speechBubble.innerHTML = '🧸 hug? 💕';
+                setTimeout(() => speechBubble.innerHTML = '🧸 Can I kiss you?', 800);
+            }, { passive: false });
+
+            // also reset kiss emoji after no?
+        })();
+    </script>
+
+    <noscript>Please enable JavaScript for teddy bear magic 🧸</noscript>
+</body>
+</html>
